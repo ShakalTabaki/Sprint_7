@@ -3,17 +3,14 @@ from methods.courier_methods import CourierMethods
 from generators import generate_courier_payload
 
 
-class TestLoginCourier:
+class TestLoginCourier: 
 
     @allure.title("Успешный логин возвращает статус 200")
     @allure.title("При успешном логине возвращается id курьера")
-    def test_login_status_code(self):
-        payload = generate_courier_payload()
-        CourierMethods.create_courier(payload)
-
+    def test_login_status_code(self, courier):
         login_data = {
-            "login": payload["login"],
-            "password": payload["password"]
+            "login": courier["login"],
+            "password": courier["password"]
         }
 
         response = CourierMethods.login_courier(login_data)
@@ -23,12 +20,9 @@ class TestLoginCourier:
 
 
     @allure.title("Логин с неверным паролем возвращает 404")
-    def test_login_wrong_password(self):
-        payload = generate_courier_payload()
-        CourierMethods.create_courier(payload)
-
+    def test_login_wrong_password(self, courier):
         login_data = {
-            "login": payload["login"],
+            "login": courier["login"],
             "password": "wrong"
         }
 
